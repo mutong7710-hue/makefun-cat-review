@@ -1,17 +1,16 @@
-"""Writes this entry's text to /output/entry.txt."""
-
 import os
+from pathlib import Path
 
-TEXT = 'One star: the human works all day to afford a house I own, then sits in my chair staring at a glowing rectangle instead of opening cans.'
+REVIEW = (
+    "One star: the human works all day to afford a house I own, then sits "
+    "in my chair staring at a glowing rectangle instead of opening cans."
+)
 
 
-def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w") as f:
-        f.write(TEXT)
+def emit():
+    Path("/output").mkdir(parents=True, exist_ok=True)
+    Path("/output/entry.txt").write_text(REVIEW, encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
-
-# Entry text is fixed at build time; the program only writes it out.
+    emit()
